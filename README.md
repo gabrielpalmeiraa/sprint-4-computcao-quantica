@@ -28,7 +28,6 @@ sprint-4-computcao-quantica/
 ├── docs/
 │   ├── relatorios/         relatórios entregues nas Sprints 1, 2 e 3 (PDF)
 │   └── evidencias/         métricas, benchmarks antes/depois e prints do dashboard
-└── CHANGELOG.md            o que mudou da entrega da Sprint 3 (v3.0.0) para a v3.1.0
 ```
 
 | Sprint | Foco | Onde está |
@@ -36,7 +35,7 @@ sprint-4-computcao-quantica/
 | 1 | Prova de conceito de QML | `sprint1_poc/` e `docs/relatorios/sprint1_relatorio_poc.pdf` |
 | 2 | Validação e aprimoramento | `sprint2_validacao/` e `docs/relatorios/sprint2_relatorio_validacao.pdf` |
 | 3 | Integração em produto funcional | `produto/` (commit `58c27e7`, v3.0.0) e `docs/relatorios/sprint3_relatorio_integracao.pdf` |
-| 4 | Documentação final e fechamento | `CHANGELOG.md` e `docs/evidencias/` (o Relatório Final e os slides foram entregues em PDF à parte) |
+| 4 | Documentação final e fechamento | `docs/evidencias/` (o Relatório Final e os slides foram entregues em PDF à parte) |
 
 Os notebooks das Sprints 1 e 2 rodam no Google Colab (célula de instalação no início de cada um).
 
@@ -82,4 +81,4 @@ python3 scripts/benchmark.py --n 30                # com a API no ar
 
 Latência mediana de um diagnóstico completo via HTTP: cerca de 7 ms no modo
 clássico e de 9 a 13 ms no modo quântico (era de 186 a 199 ms na v3.0.0).
-Detalhes e comparação em `CHANGELOG.md` e `docs/evidencias/`.
+Detalhes e comparação antes/depois em `docs/evidencias/`.

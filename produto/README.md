@@ -2,7 +2,7 @@
 
 Pipeline de inferência híbrida (clássico + quântico), API de predição e
 dashboard de monitoramento. Construído na Sprint 3 e revisado na Sprint 4
-(ver `../CHANGELOG.md`).
+(comparação com a v3.0.0 em `../docs/evidencias/`).
 
 ## Arquitetura
 
