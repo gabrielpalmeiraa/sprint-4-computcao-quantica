@@ -1,0 +1,17 @@
+<section id="dashboard">
+<p class="eyebrow">Evolução · dashboard</p>
+<h2>Mesma leitura de sobrecarga, antes e depois</h2>
+<div class="row" style="flex:1;align-items:flex-start;">
+<div style="width:960px;display:flex;flex-direction:column;gap:16px;">
+<p class="tag" style="color:#F47230;">v3.0.0 · Sprint 3</p>
+<img class="fig" src="/_blob/353cbce1b088a9b7cedeff81af5afb6e" alt="Dashboard v3.0.0 em modo quântico: 162,7 ms, VQC com as três probabilidades em torno de 0,33" style="width:960px;height:402px;">
+<p class="small">162,7 ms. Probabilidades do VQC achatadas em ~0,33.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;">
+<p class="tag">v3.1.0 · Sprint 4</p>
+<img class="fig" src="/_blob/469aadef4d87a6516f01ba727f4701c2" alt="Dashboard v3.1.0 em modo quântico: 9,6 ms, aviso de que o VQC é experimental, risco de manutenção normal com 58%" style="width:672px;height:500px;">
+<p class="small">9,6 ms e aviso de VQC experimental. Ainda erra o risco: diz normal (58%).</p>
+</div>
+</div>
+<aside>Mostramos também o que continua errado: nessa leitura extrema o VQC diz normal, enquanto o Random Forest diz crítico. Por isso o dashboard agora avisa para confirmar alertas de manutenção com o modo clássico.</aside>
+</section>

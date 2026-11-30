@@ -1,0 +1,17 @@
+<section id="resultados">
+<p class="eyebrow">Resultados (v3.1.0)</p>
+<h2>QSVC encosta no clássico; VQC ainda não</h2>
+<table>
+<tr><th>Cenário</th><th>Modelo</th><th class="num">Acurácia</th><th class="num">F1</th><th class="num">AUC-ROC</th><th class="num">Treino</th></tr>
+<tr><td>1 · Anomalia</td><td>SVM RBF (clássico)</td><td class="num">0,9833</td><td class="num">0,9744</td><td class="num">1,0000</td><td class="num">0,002 s</td></tr>
+<tr><td>1 · Anomalia</td><td><b>QSVC (quântico)</b></td><td class="num"><b>0,9667</b></td><td class="num"><b>0,9474</b></td><td class="num"><b>0,9975</b></td><td class="num">0,55 s</td></tr>
+<tr><td>2 · Manutenção</td><td>Random Forest (clássico)</td><td class="num">0,9500</td><td class="num">0,9402</td><td class="num">0,9100</td><td class="num">0,06 s</td></tr>
+<tr><td>2 · Manutenção</td><td><b>VQC (quântico)</b></td><td class="num"><b>0,6000</b></td><td class="num"><b>0,6334</b></td><td class="num"><b>0,6260</b></td><td class="num">38,2 s</td></tr>
+</table>
+<div class="row">
+<div class="card"><p class="tag">Latência via HTTP</p><h3>Clássico 7 ms · Quântico 9 a 13 ms</h3></div>
+<div class="card"><p class="tag">Custo de simulação no treino</p><h3>Kernel 140 × 140: 19.600 fidelidades</h3></div>
+</div>
+<p class="source">Validação com 60 amostras de teste, simulador Qiskit Statevector, 3 qubits.</p>
+<aside>No Cenário 1 o QSVC fica a 1,7 ponto de acurácia do SVM, e isso se manteve nas quatro sprints. No Cenário 2 o VQC melhorou, mas está 35 pontos abaixo do Random Forest.</aside>
+</section>
