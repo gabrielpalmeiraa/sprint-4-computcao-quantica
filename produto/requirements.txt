@@ -1,0 +1,11 @@
+qiskit==1.1.0
+scikit-learn
+scipy
+numpy
+pandas
+joblib
+fastapi
+uvicorn[standard]
+streamlit
+requests
+pydantic

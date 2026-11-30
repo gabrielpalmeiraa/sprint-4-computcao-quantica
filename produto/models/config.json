@@ -1,0 +1,11 @@
+{
+  "features": [
+    "tensao_V",
+    "corrente_A",
+    "temperatura_C",
+    "rotacao_RPM",
+    "vibracao_mms"
+  ],
+  "n_qubits": 3,
+  "seed": 42
+}
