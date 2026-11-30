@@ -16,9 +16,11 @@ import pandas as pd
 import requests
 import streamlit as st
 
-API_URL = st.sidebar.text_input("URL da API", "http://localhost:8000")
-
+# set_page_config precisa ser a primeira chamada Streamlit do script.
+# Na v3.0.0 ele vinha depois de st.sidebar e o dashboard quebrava ao abrir.
 st.set_page_config(page_title="Digital Twin — FORZY", page_icon="⚙️", layout="wide")
+
+API_URL = st.sidebar.text_input("URL da API", "http://localhost:8000")
 st.title("⚙️ Digital Twin FORZY — Monitoramento de Motor Industrial")
 st.caption("Inferência híbrida clássico/QML integrada ao gêmeo digital do ativo.")
 
