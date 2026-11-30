@@ -27,7 +27,7 @@ addMapping("TNR", 0, 0, "TNR"); addMapping("TNR", 1, 0, "TNR-B")
 addMapping("TNR", 0, 1, "TNR-I"); addMapping("TNR", 1, 1, "TNR-BI")
 
 FIG = "/home/claude/work/fig/out/"
-REPO = "https://github.com/gabrielpalmeiraa/forzy-qml-digital-twin"
+REPO = "https://github.com/gabrielpalmeiraa/Sprint-4-computacao-quantica"
 OUT = "/home/claude/work/Sprint4_Documentacao_Final_FORZY_CQ_2TIAPY_ABNT.pdf"
 FONTE_AUT = "Fonte: elaborado pelos autores (2026)."
 FONTE_TAB = "Fonte: elaborada pelos autores (2026)."
@@ -619,7 +619,7 @@ S.append(P("A Sprint 4 mostrou que ainda havia ganhos importantes sem criar func
 S.append(PageBreak())
 S.append(HC("Apêndice A – Repositório e execução do projeto"))
 S.append(P0("<b>A.1 Estrutura do repositório</b>"))
-S.append(Paragraph("forzy-qml-digital-twin/<br/>"
+S.append(Paragraph("Sprint-4-computacao-quantica/<br/>"
                    "├── sprint1_poc/          notebook da prova de conceito<br/>"
                    "├── sprint2_validacao/    notebook da validação<br/>"
                    "├── produto/              produto funcional v3.1.0 (Sprints 3 e 4)<br/>"
@@ -634,7 +634,7 @@ S.append(P0("<b>A.2 Como executar</b>"))
 S.append(P("O projeto requer Python 3.9 a 3.12. Em macOS, recomenda-se usar sempre a forma "
            "<font name='Mono' size='10'>python3 -m</font> para garantir que o instalador de pacotes, o "
            "servidor e o painel utilizem o mesmo interpretador."))
-S.append(Paragraph("git clone " + REPO + ".git<br/>cd forzy-qml-digital-twin/produto<br/>"
+S.append(Paragraph("git clone " + REPO + ".git<br/>cd Sprint-4-computacao-quantica/produto<br/>"
                    "python3 -m pip install -r requirements.txt<br/><br/>"
                    "# terminal 1: interface (documentação em http://localhost:8000/docs)<br/>"
                    "python3 -m uvicorn api.main:app --port 8000<br/><br/>"

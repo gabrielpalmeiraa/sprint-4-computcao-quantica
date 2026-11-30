@@ -13,7 +13,7 @@ um dashboard estilo Digital Twin.
 ## Como navegar
 
 ```
-forzy-qml-digital-twin/
+Sprint-4-computacao-quantica/
 ├── sprint1_poc/            Sprint 1: POC em notebook (1.440 registros, QSVC x SVM, VQC x RF)
 ├── sprint2_validacao/      Sprint 2: dataset ampliado (6.120 registros), pipeline híbrido, feature maps
 ├── produto/                Sprints 3 e 4: produto funcional (pipeline + API + dashboard), versão 3.1.0
