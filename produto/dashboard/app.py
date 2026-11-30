@@ -1,12 +1,12 @@
 """
-Dashboard / Digital Twin visual — FORZY (Sprint 3).
+Dashboard / Digital Twin visual — FORZY (Sprint 3, revisado na Sprint 4).
 
 Consome a API de predição (api/main.py) e exibe o estado do motor
 industrial em tempo quase real: leituras dos sensores, alertas de
 anomalia, risco de manutenção e histórico da sessão.
 
 Rodar (com a API já no ar):
-    streamlit run dashboard/app.py
+    python3 -m streamlit run dashboard/app.py
 """
 
 import time
@@ -98,6 +98,11 @@ if diag:
     col2.metric("Risco de manutenção", f"{cor_manu} {manu['classe'].upper()}", f"{manu['confianca']:.0%} confiança")
     col3.metric("Latência do diagnóstico", f"{diag['latencia_total_ms']:.1f} ms", diag["anomalia"]["modelo_usado"])
 
+    if anom["modelo_usado"] == "quantico":
+        st.info("ℹ️ Modo quântico: o diagnóstico de anomalia (QSVC) acompanha o clássico de perto, "
+                "mas o risco de manutenção (VQC) ainda é experimental (acurácia de validação 0,60 contra "
+                "0,95 do Random Forest). Confirme alertas de manutenção com o modo clássico.")
+
     if anom["classe"] != "normal" or manu["classe"] in ("alerta", "critico"):
         st.warning(f"⚠️ Ativo **{ativo_id}** requer atenção — anomalia: **{anom['classe']}**, "
                    f"manutenção: **{manu['classe']}** (modelo: {anom['modelo_usado']}).")
@@ -131,7 +136,7 @@ else:
 st.divider()
 try:
     info = requests.get(f"{API_URL}/models", timeout=5).json()
-    with st.expander("ℹ️ Métricas dos modelos em produção (validadas nos Sprints 1/2)"):
+    with st.expander(f"ℹ️ Métricas dos modelos em produção (API v{info.get('versao', '?')})"):
         st.json(info["metrics"])
 except requests.exceptions.RequestException:
     st.caption("Não foi possível obter as métricas dos modelos (API fora do ar?).")

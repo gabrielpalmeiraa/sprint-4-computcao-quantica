@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -35,6 +35,10 @@ class DiagnosticoResponse(BaseModel):
 
 
 class ModelosInfo(BaseModel):
+    versao: str
     metrics: dict
     n_qubits: int
     features: list[str]
+    metrics_versao_anterior: Optional[dict] = Field(
+        None, description="Métricas da v3.0.0 (entrega da Sprint 3), para comparação antes/depois."
+    )

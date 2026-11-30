@@ -62,6 +62,8 @@ class HybridInferencePipeline:
         self.c2_vqc_params = [vqc_npz[k] for k in vqc_npz.files]
 
         self.metrics = json.loads((models_dir / "metrics.json").read_text())
+        anteriores = models_dir / "metrics_v3.0.0.json"
+        self.metrics_anteriores = json.loads(anteriores.read_text()) if anteriores.exists() else None
 
     # ------------------------------------------------------------------ #
     def _raw_to_array(self, leitura: dict) -> np.ndarray:

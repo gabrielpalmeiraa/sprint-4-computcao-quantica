@@ -1,12 +1,12 @@
 """
-API de predição — Digital Twin FORZY (Sprint 3).
+API de predição — Digital Twin FORZY (Sprint 3, revisada na Sprint 4).
 
 Recebe leituras de sensores do motor industrial e retorna o diagnóstico
 (anomalia + risco de manutenção), com o nível de confiança e qual motor de
 inferência (clássico ou quântico/simulador Qiskit) produziu o resultado.
 
-Rodar localmente:
-    uvicorn api.main:app --reload --port 8000
+Rodar localmente (a partir da pasta produto/):
+    python3 -m uvicorn api.main:app --reload --port 8000
 
 Docs interativas: http://localhost:8000/docs
 """
@@ -22,6 +22,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.schemas import DiagnosticoResponse, LeituraSensor, ModelosInfo
 from inference.pipeline import get_pipeline
 
+API_VERSION = "3.1.0"
+
 app = FastAPI(
     title="FORZY Digital Twin — API de Predição QML",
     description=(
@@ -30,7 +32,7 @@ app = FastAPI(
         "Sprints 1 e 2 (SVM RBF / Random Forest como baseline; QSVC / VQC "
         "como modelos quânticos, simulados via Qiskit)."
     ),
-    version="3.0.0",
+    version=API_VERSION,
 )
 
 app.add_middleware(
@@ -46,7 +48,7 @@ def health():
     """Healthcheck simples — confirma que os modelos foram carregados."""
     try:
         get_pipeline()
-        return {"status": "ok"}
+        return {"status": "ok", "versao": API_VERSION}
     except Exception as e:
         raise HTTPException(status_code=503, detail=f"Modelos não carregados: {e}")
 
@@ -56,7 +58,13 @@ def models_info():
     """Metadados dos modelos em produção: métricas de validação (Sprint 1/2),
     número de qubits e features de entrada esperadas."""
     p = get_pipeline()
-    return ModelosInfo(metrics=p.metrics, n_qubits=p.n_qubits, features=p.features)
+    return ModelosInfo(
+        versao=API_VERSION,
+        metrics=p.metrics,
+        n_qubits=p.n_qubits,
+        features=p.features,
+        metrics_versao_anterior=p.metrics_anteriores,
+    )
 
 
 @app.post("/predict", response_model=DiagnosticoResponse, tags=["predicao"])

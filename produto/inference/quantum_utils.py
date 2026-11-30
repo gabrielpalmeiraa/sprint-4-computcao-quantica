@@ -87,10 +87,16 @@ def vqc_circuit(x: np.ndarray, params: np.ndarray, n_qubits: int = 3) -> Quantum
 
 def predict_proba_vqc(X: np.ndarray, params_list: list[np.ndarray], n_qubits: int = 3, n_classes: int = 3) -> np.ndarray:
     """Probabilidade OvR (One-vs-Rest): para cada classificador binário,
-    usa P(|0...0>) como "score" da classe e normaliza via softmax."""
+    usa P(|0...0>) como "score" da classe e normaliza pela soma.
+
+    v3.1.0: na v3.0.0 a normalização era um softmax. Como os scores ficam
+    entre 0 e 1, o softmax achatava tudo perto de 1/3 e a confiança exibida
+    no dashboard ficava sempre em torno de 34%, mesmo quando um
+    classificador tinha certeza. A normalização pela soma preserva a
+    proporção entre os scores."""
     scores = np.zeros((len(X), n_classes))
     for c, params in enumerate(params_list):
         for i, x in enumerate(X):
             scores[i, c] = np.abs(Statevector(vqc_circuit(x, params, n_qubits)).data[0]) ** 2
-    exp_s = np.exp(scores - scores.max(axis=1, keepdims=True))
-    return exp_s / exp_s.sum(axis=1, keepdims=True)
+    scores = np.clip(scores, 1e-9, None)
+    return scores / scores.sum(axis=1, keepdims=True)

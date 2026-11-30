@@ -124,14 +124,21 @@ def main():
     print("[4/4] VQC — OvR + COBYLA (Cenário 2, pode levar ~1-2 min)...")
 
     def loss_ovr(params, X, y, class_label):
+        """Entropia cruzada binária balanceada (v3.1.0).
+
+        Na v3.0.0 a perda era a taxa de erro 0/1. Essa função é um degrau:
+        pequenas mudanças nos parâmetros quase nunca mudam o valor, e o
+        COBYLA (que só usa valores da função) ficava sem direção para seguir.
+        A entropia cruzada usa a probabilidade P(|000>) de forma contínua e
+        o peso por classe compensa o desbalanceamento (10 amostras de
+        "alerta" contra 94 de "normal" no treino)."""
         from qiskit.quantum_info import Statevector
         from inference.quantum_utils import vqc_circuit
-        correct = sum(
-            int((1 if abs(Statevector(vqc_circuit(x, params, N_QUBITS)).data[0]) ** 2 > 0.5 else 0)
-                == (1 if label == class_label else 0))
-            for x, label in zip(X, y)
-        )
-        return 1.0 - correct / len(X)
+        p = np.array([abs(Statevector(vqc_circuit(x, params, N_QUBITS)).data[0]) ** 2 for x in X])
+        p = np.clip(p, 1e-6, 1 - 1e-6)
+        alvo = (np.asarray(y) == class_label).astype(float)
+        peso = np.where(alvo == 1, 0.5 / alvo.mean(), 0.5 / (1 - alvo.mean()))
+        return float(np.mean(-peso * (alvo * np.log(p) + (1 - alvo) * np.log(1 - p))))
 
     np.random.seed(SEED)
     t0 = time.time()
