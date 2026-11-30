@@ -1,5 +1,5 @@
 """
-Dashboard / Digital Twin visual — FORZY (Sprint 3, revisado na Sprint 4).
+Dashboard / Digital Twin visual da FORZY (Sprint 3, revisado na Sprint 4).
 
 Consome a API de predição (api/main.py) e exibe o estado do motor
 industrial em tempo quase real: leituras dos sensores, alertas de
@@ -18,10 +18,10 @@ import streamlit as st
 
 # set_page_config precisa ser a primeira chamada Streamlit do script.
 # Na v3.0.0 ele vinha depois de st.sidebar e o dashboard quebrava ao abrir.
-st.set_page_config(page_title="Digital Twin — FORZY", page_icon="⚙️", layout="wide")
+st.set_page_config(page_title="Digital Twin FORZY", page_icon="⚙️", layout="wide")
 
 API_URL = st.sidebar.text_input("URL da API", "http://localhost:8000")
-st.title("⚙️ Digital Twin FORZY — Monitoramento de Motor Industrial")
+st.title("⚙️ Digital Twin FORZY: Monitoramento de Motor Industrial")
 st.caption("Inferência híbrida clássico/QML integrada ao gêmeo digital do ativo.")
 
 if "historico" not in st.session_state:
@@ -104,17 +104,17 @@ if diag:
                 "0,95 do Random Forest). Confirme alertas de manutenção com o modo clássico.")
 
     if anom["classe"] != "normal" or manu["classe"] in ("alerta", "critico"):
-        st.warning(f"⚠️ Ativo **{ativo_id}** requer atenção — anomalia: **{anom['classe']}**, "
+        st.warning(f"⚠️ Ativo **{ativo_id}** requer atenção. Anomalia: **{anom['classe']}**, "
                    f"manutenção: **{manu['classe']}** (modelo: {anom['modelo_usado']}).")
     else:
         st.success(f"✅ Ativo **{ativo_id}** operando dentro dos parâmetros normais.")
 
     c1, c2 = st.columns(2)
     with c1:
-        st.subheader("Probabilidades — Anomalia")
+        st.subheader("Probabilidades: Anomalia")
         st.bar_chart(pd.Series(anom["probabilidades"]))
     with c2:
-        st.subheader("Probabilidades — Manutenção")
+        st.subheader("Probabilidades: Manutenção")
         st.bar_chart(pd.Series(manu["probabilidades"]))
 
     with st.expander("Leitura de sensores enviada"):

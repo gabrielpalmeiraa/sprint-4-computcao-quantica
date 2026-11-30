@@ -1,0 +1,80 @@
+{
+ "classico/normal": {
+  "inferencia_mediana_ms": 4.34,
+  "http_mediana_ms": 8.36,
+  "http_p95_ms": 11.77,
+  "anomalia": [
+   "normal",
+   0.9583
+  ],
+  "manutencao": [
+   "normal",
+   1.0
+  ]
+ },
+ "classico/sobrecarga": {
+  "inferencia_mediana_ms": 4.0,
+  "http_mediana_ms": 7.47,
+  "http_p95_ms": 10.28,
+  "anomalia": [
+   "anomalia",
+   0.9945
+  ],
+  "manutencao": [
+   "critico",
+   1.0
+  ]
+ },
+ "classico/degradacao": {
+  "inferencia_mediana_ms": 4.03,
+  "http_mediana_ms": 6.96,
+  "http_p95_ms": 7.71,
+  "anomalia": [
+   "anomalia",
+   1.0
+  ],
+  "manutencao": [
+   "critico",
+   0.88
+  ]
+ },
+ "quantico/normal": {
+  "inferencia_mediana_ms": 195.05,
+  "http_mediana_ms": 199.41,
+  "http_p95_ms": 277.78,
+  "anomalia": [
+   "normal",
+   0.9798
+  ],
+  "manutencao": [
+   "critico",
+   0.3351
+  ]
+ },
+ "quantico/sobrecarga": {
+  "inferencia_mediana_ms": 182.31,
+  "http_mediana_ms": 186.29,
+  "http_p95_ms": 217.24,
+  "anomalia": [
+   "anomalia",
+   0.871
+  ],
+  "manutencao": [
+   "alerta",
+   0.3387
+  ]
+ },
+ "quantico/degradacao": {
+  "inferencia_mediana_ms": 192.37,
+  "http_mediana_ms": 196.75,
+  "http_p95_ms": 249.0,
+  "anomalia": [
+   "anomalia",
+   0.988
+  ],
+  "manutencao": [
+   "critico",
+   0.3414
+  ]
+ }
+}
