@@ -20,7 +20,7 @@ from typing import Literal
 import joblib
 import numpy as np
 
-from inference.quantum_utils import quantum_kernel_matrix, predict_proba_vqc
+from inference.quantum_utils import fidelity_kernel, predict_proba_vqc, statevectors
 
 MODELS_DIR = Path(__file__).parent.parent / "models"
 
@@ -48,6 +48,10 @@ class HybridInferencePipeline:
         self.c1_qsvc = joblib.load(models_dir / "c1_qsvc.joblib")
         ref = np.load(models_dir / "c1_qsvc_reference.npz")
         self.c1_qsvc_ref_X = ref["X_ref_enc"]
+        # v3.1.0: os 140 estados de referência do kernel são simulados uma
+        # única vez na inicialização. Na v3.0.0 eles eram recalculados a cada
+        # requisição, o que dominava a latência do modo quântico.
+        self.c1_qsvc_ref_svs = statevectors(self.c1_qsvc_ref_X, n_qubits=self.n_qubits, reps=2)
 
         # Cenário 2 — Predição de manutenção
         self.c2_scaler = joblib.load(models_dir / "c2_scaler.joblib")
@@ -80,7 +84,8 @@ class HybridInferencePipeline:
             X_scaled = self.c1_scaler.transform(X)
             X_pca = self.c1_pca.transform(X_scaled)
             X_enc = self.c1_angle_enc.transform(X_pca)
-            K = quantum_kernel_matrix(X_enc, self.c1_qsvc_ref_X, n_qubits=self.n_qubits, reps=2)
+            sv_novo = statevectors(X_enc, n_qubits=self.n_qubits, reps=2)
+            K = fidelity_kernel(sv_novo, self.c1_qsvc_ref_svs)
             proba = self.c1_qsvc.predict_proba(K)[0]
             pred = int(np.argmax(proba))
             confianca = float(proba[pred])

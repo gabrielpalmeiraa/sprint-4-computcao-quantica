@@ -38,18 +38,26 @@ def get_statevector(x: np.ndarray, n_qubits: int = 3, reps: int = 2) -> np.ndarr
     return Statevector(zz_feature_map(x, n_qubits=n_qubits, reps=reps)).data
 
 
+def statevectors(X: np.ndarray, n_qubits: int = 3, reps: int = 2) -> np.ndarray:
+    """Matriz (n_amostras, 2^n_qubits) com o estado quântico de cada amostra."""
+    return np.array([get_statevector(x, n_qubits, reps) for x in X])
+
+
+def fidelity_kernel(svs_a: np.ndarray, svs_b: np.ndarray) -> np.ndarray:
+    """Kernel por fidelidade |<phi(a)|phi(b)>|^2 a partir de estados já
+    calculados, em uma única multiplicação de matrizes."""
+    return np.abs(svs_a.conj() @ svs_b.T) ** 2
+
+
 def quantum_kernel_matrix(X_a: np.ndarray, X_b: np.ndarray, n_qubits: int = 3, reps: int = 2) -> np.ndarray:
     """Kernel quântico = fidelidade |<phi(a)|phi(b)>|^2 entre estados
-    codificados pelo feature map. O(n_a * n_b) — é o gargalo de latência
-    documentado no roadmap (seção 5)."""
-    n_a, n_b = len(X_a), len(X_b)
-    K = np.zeros((n_a, n_b))
-    svs_b = [get_statevector(x, n_qubits, reps) for x in X_b]
-    for i, xa in enumerate(X_a):
-        sv_a = get_statevector(xa, n_qubits, reps)
-        for j, sv_b in enumerate(svs_b):
-            K[i, j] = np.abs(np.dot(sv_a.conj(), sv_b)) ** 2
-    return K
+    codificados pelo feature map.
+
+    v3.1.0: o resultado é idêntico ao da v3.0.0, mas os estados são
+    simulados uma vez por amostra e o produto interno é vetorizado.
+    Na inferência, o pipeline guarda em memória os estados das amostras de
+    referência (ver HybridInferencePipeline) e só simula a leitura nova."""
+    return fidelity_kernel(statevectors(X_a, n_qubits, reps), statevectors(X_b, n_qubits, reps))
 
 
 # ---------------------------------------------------------------------------
